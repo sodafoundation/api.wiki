@@ -13,7 +13,7 @@ apt-get update && apt-get install -y git make curl wget libltdl7 libseccomp2 lib
 Install docker:
 ```bash
 wget https://download.docker.com/linux/ubuntu/dists/xenial/pool/stable/amd64/docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
-dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb 
+dpkg -i docker-ce_18.06.1~ce~3-0~ubuntu_amd64.deb
 ```
 Install docker-compose:
 ```bash
@@ -41,7 +41,7 @@ source /etc/profile
 git clone https://github.com/opensds/opensds-installer.git
 cd opensds-installer/ansible
 # Checkout the latest stable release. Current stable release: stable/bali. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
-git checkout stable/bali  
+git checkout v0.5.5  
 ```
 
 ### Install ansible tool
@@ -77,9 +77,10 @@ If `lvm` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 enabled_backends: lvm
 ```
 
-Modify ```group_vars/lvm/lvm.yaml```, change `tgtBindIp` to your real host ip if needed:
+##### NFS
+If `nfs` is chosen as storage backend, modify `group_vars/osdsdock.yml`:
 ```yaml
-tgtBindIp: 127.0.0.1 
+enabled_backends: nfs
 ```
 
 ##### Ceph
@@ -161,7 +162,7 @@ export OS_USER_DOMAIN_ID=default
 
 osdsctl pool list # Check if the pool resource is available
 ```
-
+#### Volume creation steps
 Then create a default profile:
 ```
 osdsctl profile create '{"name": "default", "description": "default policy", "storageType": "block"}'
@@ -182,6 +183,26 @@ Delete the volume:
 osdsctl volume delete <your_volume_id>
 ```
 
+#### Fileshare creation steps
+Create a default profiles
+```
+osdsctl profile create '{"name":"default_fileshare", "description":"default policy for fileshare", "storageType":"file"}'
+```
+
+Create a Fileshare
+```
+osdsctl fileshare create 1 -n "test_fileshare" -p <profile_id>
+```
+List all fileshare
+
+```
+osdsctl fileshare list
+```
+Delete the Fileshare
+```
+osdsctl fileshare delete <fileshare id>
+```
+
 ### OpenSDS UI
 OpenSDS UI dashboard is available at `http://{your_host_ip}:8088`, please login the dashboard using the default admin credentials: `admin/opensds@123`. Create `tenant`, `user`, and `profiles` as admin. Multi-Cloud service is also supported by dashboard.
 
@@ -194,12 +215,18 @@ Logout of the dashboard as admin and login the dashboard again as a non-admin us
 * Create volume from snapshot
 * Create volume group
 
+#### FileShare service
+* Create fileshare
+* Create snapshot
+* Set access permission on fileshare (ip based access permissions are allowed)
+
 #### Multi Cloud Service
 * Register object storage backend
 * Create bucket
 * Upload object
 * Download object
 * Migrate objects based on bucket across cloud
+* Create lifecycle for buckets
 
 We would be grateful if you could [report issues](https://github.com/opensds/opensds/issues) when you find some bug or issues.
 
