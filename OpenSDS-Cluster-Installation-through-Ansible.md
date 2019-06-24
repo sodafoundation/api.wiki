@@ -41,7 +41,7 @@ source /etc/profile
 git clone https://github.com/opensds/opensds-installer.git
 cd opensds-installer/ansible
 # Checkout the latest stable release. Current stable release: stable/bali. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
-git checkout v0.5.5  
+git checkout v0.6.0
 ```
 
 ### Install ansible tool
@@ -117,14 +117,14 @@ Configure the auth and pool options to access cinder in `group_vars/cinder/cinde
 ##### How to enable Telemetry installation
 Update the file : ansible/group_vars/telemetry.yml for install_telemetry_tools
 ```bash
-# Do you need to install telemetry tools?
-install_telemetry_tools: true
+# Do you need to install or clean up telemetry tools?
+enable_telemetry_tools: false
 ```
 ##### How to enable Orchestration installation
 Update the file : ansible/group_vars/orchestration.yml for enable_orchestration
 ```bash
 # Install Orchestration Manager (true/false)
-enable_orchestration: true
+enable_orchestration: false
 ```
 ### Set `HOST_IP` environment variable
 The `HOST_IP` environment variable has to be set to your local machine IP address
