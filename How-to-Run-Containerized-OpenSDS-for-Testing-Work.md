@@ -141,9 +141,9 @@ docker run -d --net=host --env OPENSDS_AUTH_URL=http://${HostIP}/identity --env 
 ### OpenSDS CLI tool
 #### Download cli tool.
 ```
-wget https://github.com/opensds/opensds/releases/download/v0.5.2/opensds-hotpot-v0.5.2-linux-amd64.tar.gz 
-tar zxvf opensds-hotpot-v0.5.2-linux-amd64.tar.gz 
-cp opensds-hotpot-v0.5.2-linux-amd64/bin/* /usr/local/bin
+wget https://github.com/opensds/opensds/releases/download/v0.6.0/opensds-hotpot-v0.6.0-linux-amd64.tar.gz
+tar zxvf opensds-hotpot-v0.6.0-linux-amd64.tar.gz
+cp opensds-hotpot-v0.6.0-linux-amd64/bin/* /usr/local/bin
 chmod +x /usr/local/bin/osdsctl
 
 export OPENSDS_ENDPOINT=http://127.0.0.1:50040
