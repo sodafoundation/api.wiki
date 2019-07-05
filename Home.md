@@ -20,7 +20,7 @@ If you want to deploy and test opensds integrated with Kubernetes scenario, plea
 - [OpenSDS Integration with Kubernetes Flexvolume](https://github.com/opensds/opensds/wiki/OpenSDS-Integration-with-Kubernetes-Flexvolume) **(Deprecated)**
 - [OpenSDS Installation with Kubernetes Service Catalog](https://github.com/opensds/opensds/wiki/OpenSDS-Installation-with-Kubernetes-Service-Catalog) **(Alpha)**
 
-## Release Planing
+## Release Planning
 - [How to Run a Release?](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
  (only for core contributors)
 - Release Work Tracking
@@ -28,3 +28,6 @@ If you want to deploy and test opensds integrated with Kubernetes scenario, plea
   - [Bali](https://github.com/opensds/opensds/projects/3)
   - [Aruba](https://github.com/opensds/opensds/projects/2)
   - [Zealand](https://github.com/opensds/opensds/projects/1)
+
+## Troubleshooting
+- [Frequently asked questions and common issues](https://github.com/opensds/opensds/wiki/Troubleshooting)
