@@ -40,8 +40,8 @@ source /etc/profile
 ```bash
 git clone https://github.com/opensds/opensds-installer.git
 cd opensds-installer/ansible
-# Checkout the latest stable release. Current stable release: stable/bali. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
-git checkout v0.6.0
+# Checkout the latest stable release. Current stable release: stable/capri. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
+git checkout stable/capri
 ```
 
 ### Install ansible tool
@@ -120,7 +120,7 @@ Update the file  `ansible/group_vars/telemetry.yml` and change the value of `ena
 # Do you need to install or clean up telemetry tools?
 enable_telemetry_tools: false
 ```
-**KNOWN ISSUE**  
+**KNOWN ISSUE** (already fixed in `v0.6.1`)
 Enabling telemetry tools will install Grafana. The package repository for Grafana has been moved and this causes the installation to fail.  
 Until a fix is released you will have to make these modifications to enable telemetry and install opensds.    
 Update the file `ansible/roles/telemetry-installer/scenarios/install_telemetry_tools.yml` after line number 274 and look for "install grafana". Replace with the content below.
