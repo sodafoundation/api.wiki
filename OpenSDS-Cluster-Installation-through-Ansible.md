@@ -121,6 +121,7 @@ Update the file  `ansible/group_vars/telemetry.yml` and change the value of `ena
 enable_telemetry_tools: false
 ```
 **KNOWN ISSUE** (already fixed in `v0.6.1`)
+
 Enabling telemetry tools will install Grafana. The package repository for Grafana has been moved and this causes the installation to fail.  
 Until a fix is released you will have to make these modifications to enable telemetry and install opensds.    
 Update the file `ansible/roles/telemetry-installer/scenarios/install_telemetry_tools.yml` after line number 274 and look for "install grafana". Replace with the content below.
