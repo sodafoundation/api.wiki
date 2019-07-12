@@ -120,40 +120,9 @@ Update the file  `ansible/group_vars/telemetry.yml` and change the value of `ena
 # Do you need to install or clean up telemetry tools?
 enable_telemetry_tools: false
 ```
-**KNOWN ISSUE** (already fixed in `v0.6.1`)
+**NOTE :** If you are using release `v0.6.0` or upgrading to `v0.6.1` then please check the [Troubleshooting section](https://github.com/opensds/opensds/wiki/Troubleshooting#my-opensds-installation-with-ansible-fails-when-i-try-to-install-telemetry-with-grafana) for some known issues with `0.6.0`.
 
-Enabling telemetry tools will install Grafana. The package repository for Grafana has been moved and this causes the installation to fail.  
-Until a fix is released you will have to make these modifications to enable telemetry and install opensds.    
-Update the file `ansible/roles/telemetry-installer/scenarios/install_telemetry_tools.yml` after line number 274 and look for "install grafana". Replace with the content below.
-```yml
-# ---------start to install grafana---------
-- name: install grafana
-  shell: "{{ item }}"
-  with_items:
-    - curl https://packages.grafana.com/gpg.key | sudo apt-key add -
-    - add-apt-repository "deb https://packages.grafana.com/oss/deb stable main"
-    - apt-get update
-    - apt install -y grafana
-    - systemctl start grafana-server
-  become: yes
-```
-Update the file `ansible/roles/telemetry-uninstaller/scenarios/clean_telemetry_tools.yml` after line number 17 and look for "clean grafana". Replace with the content below.
-```yml
-# ---------start to clean grafana---------
-- name: clean grafana
-  shell: "{{ item }}"
-  with_items:
-    - systemctl stop grafana-server
-    - apt purge -y grafana
-    - add-apt-repository -r "deb https://packages.grafana.com/oss/deb stable main"
-  ignore_errors: yes
-  become: yes
-```
-**Note**: If Telemetry or Grafana is already installed from the packagecloud.io repository, then apt-get update will fail. To fix this you have to remove the repository from the sources list by following the below steps:
-1. `sudo ls /etc/apt/sources.list.d`
-2. Look for your desired PPA here (usually grafana_stable) and then remove the PPA (usually grafana_stable) using the following command: 
-3. `rm -i /etc/apt/sources.list.d/grafana_stable.list && rm -i /etc/apt/sources.list.d/grafana_stable.list.save`
-4. Remove `package-cloud` reference from `/etc/apt/sources.list`  
+
 
 #### How to enable Orchestration installation
 Update the file `ansible/group_vars/orchestration.yml` and change the value of `enable_orchestration` to `true`
