@@ -114,13 +114,16 @@ use_cinder_standalone: true
 
 Configure the auth and pool options to access cinder in `group_vars/cinder/cinder.yaml`. Do not need to make additional configure changes if using cinder standalone.
 
-#### How to enable Telemetry installation
+#### How to enable Telemetry installation  
+
+_**NOTE :** Please ensure that you are using OpenSDS version >= `v0.6.1`._  
+
 Update the file  `ansible/group_vars/telemetry.yml` and change the value of `enable_telemetry_tools` to `true`
 ```bash
 # Do you need to install or clean up telemetry tools?
 enable_telemetry_tools: false
 ```
-**NOTE :** If you are using release `v0.6.0` or upgrading to `v0.6.1` then please check the [Troubleshooting section](https://github.com/opensds/opensds/wiki/Troubleshooting#my-opensds-installation-with-ansible-fails-when-i-try-to-install-telemetry-with-grafana) for some known issues with `0.6.0`.
+
 
 
 
