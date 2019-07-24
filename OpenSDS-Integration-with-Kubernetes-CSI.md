@@ -72,7 +72,17 @@ For testing purposes you can deploy OpenSDS refering to [OpenSDS Cluster Install
 	```
 	cd /opt/opensds-sushi-linux-amd64
 	```
-
+* Update profile id of StorageClass in nginx.yml according to actual profile you created, it looks like this:
+	```
+	apiVersion: storage.k8s.io/v1
+        kind: StorageClass
+        metadata:
+          name: csi-sc-opensdsplugin
+        provisioner: csi-opensdsplugin
+        parameters:
+          attachMode: rw
+          profile: d10ec339-3357-43ff-8626-4ccdb854af3d
+	```
 * Create example nginx application
 
 	```
