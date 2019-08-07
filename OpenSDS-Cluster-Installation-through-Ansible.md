@@ -1,4 +1,7 @@
-## 1. How to install an opensds local cluster
+## 1. How to install an OpenSDS local cluster
+
+This document describes how to install an OpenSDS local cluster, including Hotpot, Gelato, Telemetry, and Orchestration components.
+
 ### Pre-config (Ubuntu 16.04)
 All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
 
