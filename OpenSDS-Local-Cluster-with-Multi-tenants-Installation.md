@@ -118,7 +118,7 @@ cd $GOPATH/src/github.com/opensds/opensds && install/devsds/uninstall.sh
 
 If you want to destroy the cluster, please run the command below instead:
 ```
-cd $GOPATH/src/github.com/opensds/opensds && install/devsds/uninstall.sh -purge
+cd $GOPATH/src/github.com/opensds/opensds && install/devsds/uninstall.sh --purge
 ```
 ### Multi-Cloud
 ```
