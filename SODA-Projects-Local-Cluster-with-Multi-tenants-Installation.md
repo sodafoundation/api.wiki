@@ -1,4 +1,4 @@
-Here is a tutorial guiding users and new contributors to get familiar with [OpenSDS](https://github.com/opensds/opensds) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically. See details in [OpenSDS Local Cluster Installation through ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
+Here is a tutorial guiding users and new contributors to get familiar with [SODA Projects](https://github.com/sodafoundation/<projects>) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically. See details in [OpenSDS Local Cluster Installation through ansible](https://github.com/sodafoundation/api/wiki/SODA-Projects-Cluster-Installation-through-Ansible).
 
 ## Prepare
 Before you start, please make sure you have all the following:
@@ -10,25 +10,25 @@ Before you start, please make sure you have all the following:
 ## Step by Step Installation
 There are three projects provided to user: OpenSDS(Hotpot), Multi-Cloud(Gelato), Dashboard.
 
-### OpenSDS (Hotpot)
+### SODA Projects (Hotpot)
 #### Bootstrap
-First you need to download [bootstrap](https://github.com/opensds/opensds/blob/master/install/devsds/bootstrap.sh) script and run it locally with root access.
+First you need to download [bootstrap](https://github.com/sodafoundation/api/blob/master/install/devsds/bootstrap.sh) script and run it locally with root access.
 ```shell
-curl -sSL https://raw.githubusercontent.com/opensds/opensds/master/install/devsds/bootstrap.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/sodafoundation/api/master/install/devsds/bootstrap.sh | sudo bash
 ```
 If there is no error reported, you have all dependency packages installed.
 
 #### Authentication configuration
 Because the default authentication strategy is `noauth`, so if you want to enable multi-tenants feature or want to use Dashboard, please set the field `OPENSDS_AUTH_STRATEGY=keystone` in local.conf file:
 ```shell
-cd $GOPATH/src/github.com/opensds/opensds
+cd $GOPATH/src/github.com/sodafoundation/api
 vim install/devsds/local.conf
 ```
 
 #### Run all services in one command!
 Don't be surprised, you could do it in one command:
 ```
-cd $GOPATH/src/github.com/opensds/opensds && install/devsds/install.sh
+cd $GOPATH/src/github.com/sodafoundation/api && install/devsds/install.sh
 ```
 If everything goes well, you will get some connection messages at the console output:
 ```shell
@@ -49,7 +49,7 @@ Enjoy it !!
 ### Multi-Cloud (Gelato)
 Run command below to bootstrap multi-cloud.
 ```shell
-curl -sSL https://raw.githubusercontent.com/opensds/multi-cloud/master/script/bootstrap.sh | sudo bash
+curl -sSL https://raw.githubusercontent.com/sodafoundation/multi-cloud/master/script/bootstrap.sh | sudo bash
 ```
 It will take a 10~15 minutes depending on the speed of your internet connection. After this docker and docker-compose which is needed by multi-cloud will be installed, and multi-cloud service will be started up too. If  OPENSDS_AUTH_STRATEGY was set as `keystone`, the script will create user, service, endpoint in keystone for multi-cloud automatically.
 
@@ -72,7 +72,7 @@ We have provided CLI for OpenSDS(HotPot), if you simply want to testing OpenSDS(
 
 #### Config osdsctl tool
 ```shell
-sudo cp $GOPATH/src/github.com/opensds/opensds/build/out/bin/osdsctl /usr/local/bin
+sudo cp $GOPATH/src/github.com/sodafoundation/api/build/out/bin/osdsctl /usr/local/bin
 ```
 
 #### Set some environment variables
@@ -113,16 +113,16 @@ osdsctl volume delete <your_volume_id>
 ### OpenSDS(Hotpot)
 It's also nice to uninstall the cluster with one command:
 ```
-cd $GOPATH/src/github.com/opensds/opensds && install/devsds/uninstall.sh
+cd $GOPATH/src/github.com/sodafoundation/api && install/devsds/uninstall.sh
 ```
 
 If you want to destroy the cluster, please run the command below instead:
 ```
-cd $GOPATH/src/github.com/opensds/opensds && install/devsds/uninstall.sh --purge
+cd $GOPATH/src/github.com/sodafoundation/api && install/devsds/uninstall.sh --purge
 ```
 ### Multi-Cloud
 ```
-cd $GOPATH/src/github.com/opensds/multi-cloud
+cd $GOPATH/src/github.com/sodafoundation/multi-cloud
 docker-compose down
 ```
 ### Dashboard
