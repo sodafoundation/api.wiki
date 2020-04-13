@@ -41,10 +41,10 @@ source /etc/profile
 
 ### Download opensds-installer code
 ```bash
-git clone https://github.com/opensds/opensds-installer.git
-cd opensds-installer/ansible
-# Checkout the latest stable release. Current stable release: stable/capri. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
-git checkout stable/capri
+git clone https://github.com/sodafoundation/installer.git
+cd installer/ansible
+# Checkout the latest stable release. Current stable release: stable/elba. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
+git checkout v0.12.0
 ```
 
 ### Install ansible tool
@@ -55,7 +55,7 @@ chmod +x ./install_ansible.sh && ./install_ansible.sh
 ansible --version # Ansible version 2.4.x is required.
 ```
 
-### Configure opensds install variables:
+### Configure soda hotpot install variables:
 ##### System environment:
 Firstly you need to modify `host_ip` in `group_vars/common.yml`, and you can specify which project (hotpot or gelato) to be deployed:
 ```yaml
@@ -67,7 +67,7 @@ host_ip: 127.0.0.1
 deploy_project: all
 ```
 
-If you want to integrate OpenSDS with k8s csi, please modify `nbp_plugin_type` to `csi` in `group_vars/sushi.yml`:
+If you want to integrate SODA hotpot with k8s csi, please modify `nbp_plugin_type` to `csi` in `group_vars/sushi.yml`:
 ```yaml
 # 'hotpot_only' is the default integration way, but you can change it to 'csi'
 # or 'flexvolume'
@@ -238,7 +238,7 @@ Logout of the dashboard as admin and login the dashboard again as a non-admin us
 * Migrate objects based on bucket across cloud
 * Create lifecycle for buckets
 
-We would be grateful if you could [report issues](https://github.com/opensds/opensds/issues) when you find some bug or issues.
+We would be grateful if you could [report issues](https://github.com/sodafoundation/<project>/issues) when you find some bug or issues.
 
 ## 3. How to purge and clean opensds cluster
 
