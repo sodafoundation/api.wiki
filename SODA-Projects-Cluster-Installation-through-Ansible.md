@@ -1,6 +1,6 @@
-## 1. How to install an OpenSDS local cluster
+## 1. How to install an SODA projects local cluster
 
-This document describes how to install an OpenSDS local cluster, including Hotpot, Gelato, Telemetry, Orchestration, and Dashboard components.
+This document describes how to install an  SODA projects local cluster, including Hotpot, Gelato, Telemetry, Orchestration, and Dashboard components.
 
 ### Pre-config (Ubuntu 16.04)
 All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
