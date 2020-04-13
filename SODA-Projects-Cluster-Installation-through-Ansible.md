@@ -39,7 +39,7 @@ echo 'export GOPATH=$HOME/gopath' >> /etc/profile
 source /etc/profile
 ```
 
-### Download opensds-installer code
+### Download SODA installer code
 ```bash
 git clone https://github.com/sodafoundation/installer.git
 cd installer/ansible
@@ -148,16 +148,16 @@ echo $HOST_IP
 ansible all -m ping -i local.hosts
 ```
 
-### Run opensds-ansible playbook to start deploy
+### Run SODA installer ansible playbook to start deploy
 ```bash
 ansible-playbook site.yml -i local.hosts
 # You can use the -vvv option to enable verbose display and debug mode.
 ansible-playbook site.yml -i local.hosts -vvv
 ```
 
-## 2. How to test opensds cluster
-### OpenSDS CLI
-Firstly configure opensds CLI tool:
+## 2. How to test SODA projects cluster
+### SODA projects CLI
+Firstly configure SODA projects CLI tool:
 ```bash
 sudo cp /opt/opensds-hotpot-linux-amd64/bin/osdsctl /usr/local/bin/
 
@@ -213,8 +213,8 @@ Delete the Fileshare
 osdsctl fileshare delete <fileshare id>
 ```
 
-### OpenSDS UI
-OpenSDS UI dashboard is available at `http://{your_host_ip}:8088`, please login the dashboard using the default admin credentials: `admin/opensds@123`. Create `tenant`, `user`, and `profiles` as admin. Multi-Cloud service is also supported by dashboard.
+### SODA Dashboard UI
+SODA Dashboard UI dashboard is available at `http://{your_host_ip}:8088`, please login the dashboard using the default admin credentials: `admin/opensds@123`. Create `tenant`, `user`, and `profiles` as admin. Multi-Cloud service is also supported by dashboard.
 
 Logout of the dashboard as admin and login the dashboard again as a non-admin user to manage storage resource:
 
@@ -240,9 +240,9 @@ Logout of the dashboard as admin and login the dashboard again as a non-admin us
 
 We would be grateful if you could [report issues](https://github.com/sodafoundation/<project>/issues) when you find some bug or issues.
 
-## 3. How to purge and clean opensds cluster
+## 3. How to purge and clean SODA projects cluster
 
-### Run opensds-ansible playbook to clean the environment
+### Run SODA installer ansible playbook to clean the environment
 ```bash
 ansible-playbook clean.yml -i local.hosts
 # You can use the -vvv option to enable verbose display and debug mode.
