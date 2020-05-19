@@ -1,6 +1,8 @@
-## 1. How to install an SODA projects local cluster
+## 1. How to install SODA Foundation projects local cluster
 
-This document describes how to install an  SODA projects local cluster, including Hotpot, Gelato, Telemetry, Orchestration, and Dashboard components.
+This document describes how to install SODA projects local cluster, including Hotpot (API, Controller, Dock), Gelato, Telemetry, Orchestration, and Dashboard components.
+
+<span style="color:blue"> Hereafter, Hotpot refers to API, Controller and Dock projects</span>
 
 ### Pre-config (Ubuntu 16.04)
 All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
@@ -43,7 +45,7 @@ source /etc/profile
 ```bash
 git clone https://github.com/sodafoundation/installer.git
 cd installer/ansible
-# Checkout the latest stable release. Current stable release: stable/elba. If you want to get the master branch of all components, you can skip this step. (Attn: Master may not be stable or tested fully)
+# Checkout the latest stable release. Current stable release: stable/elba. If you want to get the master branch of all components, you can skip this step. (<span style="color:red"> Attn:</span> Master may not be stable or tested fully)
 git checkout v0.12.0
 ```
 
@@ -65,8 +67,9 @@ host_ip: 127.0.0.1
 # This field indicates which project should be deploy
 # 'hotpot', 'gelato' or 'all'
 deploy_project: all
-```
 
+#all refers to hotpot + gelato
+```
 If you want to integrate SODA hotpot with k8s csi, please modify `nbp_plugin_type` to `csi` in `group_vars/sushi.yml`:
 ```yaml
 # 'hotpot_only' is the default integration way, but you can change it to 'csi'
@@ -119,7 +122,7 @@ Configure the auth and pool options to access cinder in `group_vars/cinder/cinde
 
 #### How to enable Telemetry installation  
 
-_**NOTE :** Please ensure that you are using OpenSDS version >= `v0.6.1`._  
+_**NOTE :** Please ensure that you are using hotpot version >= `v0.6.1`._  
 
 Update the file  `ansible/group_vars/telemetry.yml` and change the value of `enable_telemetry_tools` to `true`
 ```bash
@@ -151,7 +154,8 @@ ansible all -m ping -i local.hosts
 ### Run SODA installer ansible playbook to start deploy
 ```bash
 ansible-playbook site.yml -i local.hosts
-# You can use the -vvv option to enable verbose display and debug mode.
+# You can use the -vvv or -vv option to enable verbose display and debug mode.
+[verbosity level: -vv < -vvv]
 ansible-playbook site.yml -i local.hosts -vvv
 ```
 
@@ -238,7 +242,7 @@ Logout of the dashboard as admin and login the dashboard again as a non-admin us
 * Migrate objects based on bucket across cloud
 * Create lifecycle for buckets
 
-We would be grateful if you could [report issues](https://github.com/sodafoundation/<project>/issues) when you find some bug or issues.
+We would be grateful if you could [report issues](https://github.com/sodafoundation/<project>/issues) when you find some bug or issues in the respective project.
 
 ## 3. How to purge and clean SODA projects cluster
 
