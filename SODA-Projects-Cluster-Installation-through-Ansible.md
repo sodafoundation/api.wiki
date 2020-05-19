@@ -2,7 +2,7 @@
 
 This document describes how to install SODA projects local cluster, including Hotpot (API, Controller, Dock), Gelato, Telemetry, Orchestration, and Dashboard components.
 
-<span style="color:blue">Hereafter, Hotpot refers to API, Controller and Dock projects</span>
+```Hereafter, Hotpot refers to API, Controller and Dock projects```
 
 ### Pre-config (Ubuntu 16.04)
 All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
