@@ -8,7 +8,12 @@ Before you start, please make sure you have all the following:
 - Some tools (`git`, `make` and `gcc`) prepared.
 
 ## Step by Step Installation
-There are three projects provided to user: OpenSDS(Hotpot), Multi-Cloud(Gelato), Dashboard.
+These are the  projects provided to user: 
+a) api
+b) controller
+c) dock
+d) Multi-Cloud(Gelato)
+e) Dashboard.
 
 ### SODA Projects (Hotpot)
 #### Bootstrap
@@ -32,7 +37,7 @@ cd $GOPATH/src/github.com/sodafoundation/api && install/devsds/install.sh
 ```
 If everything goes well, you will get some connection messages at the console output:
 ```shell
-Execute commands blow to set up ENVs which are needed by OpenSDS CLI:
+Execute commands blow to set up ENVs which are needed by SODA CLI:
 ------------------------------------------------------------------
 export OPENSDS_AUTH_STRATEGY=keystone
 export OPENSDS_ENDPOINT=http://localhost:50040
@@ -67,8 +72,8 @@ Open your browser and input dashboard URL: http://$HOST_IP:8088 to enter OpenSDS
 Username: admin
 Password: opensds@123
 ```
-### Testing OpenSDS(Hotpot) using CLI.
-We have provided CLI for OpenSDS(HotPot), if you simply want to testing OpenSDS(Hotpot), and do not want to deploy dashboard, CLI is a good choice.
+### Testing SODA core projects api, controller and dock using CLI.
+We have provided CLI for SODA, if you simply want to test SODA api+controller+dock, and do not want to deploy dashboard, CLI is a good choice.
 
 #### Config osdsctl tool
 ```shell
@@ -92,9 +97,11 @@ export OS_PASSWORD=opensds@123
 export OS_TENANT_NAME=admin
 export OS_PROJECT_NAME=admin
 export OS_USER_DOMAIN_ID=default
+
+NOTE: **Export HOST_IP env variable ex: export HOST_IP=127.0.0.1**
 ```
 
-#### Create a volume
+#### Create a volume of size 1 GB
 ```
 osdsctl volume create 1 --name=test-001
 ```
