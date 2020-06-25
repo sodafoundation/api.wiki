@@ -5,7 +5,7 @@ This document describes how to install SODA projects local cluster, including Ho
 ```Hereafter, Hotpot refers to API, Controller and Dock projects```
 
 ### Pre-config (Ubuntu 16.04)
-All the installation work is tested on `Ubuntu 16.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
+All the installation work is tested on `Ubuntu 16.04` and `Ubuntu 18.04`, please make sure you have installed the right one. Also `root` user is REQUIRED before the installation work starts.
 
 * packages
 
@@ -26,15 +26,17 @@ curl -L "https://github.com/docker/compose/releases/download/1.23.1/docker-compo
 chmod +x /usr/local/bin/docker-compose
 ```
 * golang
+SODA Hotpot project requires golang version 1.13.x.
 
-Check golang version information (v1.12.x):
+Check golang version information (v1.13.x):
+Example
 ```bash
 root@proxy:~# go version
-go version go1.12.1 linux/amd64
+go version go1.13.9 linux/amd64
 ```
-You can install golang by executing commands below:
+You can install golang by executing commands below [the example here shows installing 1.13.9]:
 ```bash
-wget https://storage.googleapis.com/golang/go1.12.1.linux-amd64.tar.gz
+wget https://storage.googleapis.com/golang/go1.13.9.linux-amd64.tar.gz
 tar -C /usr/local -xzf go1.12.1.linux-amd64.tar.gz
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile
 echo 'export GOPATH=$HOME/gopath' >> /etc/profile
