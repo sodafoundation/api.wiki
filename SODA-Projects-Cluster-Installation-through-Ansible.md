@@ -37,7 +37,7 @@ go version go1.13.9 linux/amd64
 You can install golang by executing commands below [the example here shows installing 1.13.9]:
 ```bash
 wget https://storage.googleapis.com/golang/go1.13.9.linux-amd64.tar.gz
-tar -C /usr/local -xzf go1.12.1.linux-amd64.tar.gz
+tar -C /usr/local -xzf go1.13.9.linux-amd64.tar.gz
 echo 'export PATH=$PATH:/usr/local/go/bin' >> /etc/profile
 echo 'export GOPATH=$HOME/gopath' >> /etc/profile
 source /etc/profile
