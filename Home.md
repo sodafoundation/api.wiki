@@ -1,14 +1,15 @@
 Welcome to the SODA wiki! Here are some highlight pages below:
 
 ## Community Contribution
-- [OpenSDS Controller Project Roadmap](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Roadmap)
-- [OpenSDS Controller Project Contribution Tutorial](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Contribution-Tutorial)
+- [SODA Release] (https://github.com/sodafoundation/releases)
+- [SODA Controller Project Roadmap](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Roadmap)
+- [SODA Controller Project Contribution Tutorial](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Contribution-Tutorial)
 - [Contributing to OpenSDS Storage Driver](https://github.com/opensds/opensds/wiki/Develop-new-storage-driver-for-OpenSDS)
 
 ## Installation and Testing
 If you are an end-user who are interested in this project, some links for installation and testing are as follows:
 - [SODA Local Cluster Installation through Ansible On Ubuntu 16.04 or Ubuntu 18.04](https://github.com/sodafoundation/api/wiki/SODA-Projects-Cluster-Installation-through-Ansible) **(Recommended)**
-- [OpenSDS Local Cluster Installation On Red Hat Enterprise Linux](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-On-Red-Hat-Enterprise-Linux)
+- [SODA Local Cluster Installation On Red Hat Enterprise Linux](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-On-Red-Hat-Enterprise-Linux)
 
 If you are a code developer and wish to contribute in this project, here are some links for quickly installing SODA projects:
 - [SODA Local Cluster Installation](https://github.com/sodafoundation/api/wiki/SODA-core-projects-Local-Cluster-with-Multi-tenants-Installation) **(Recommended)**
