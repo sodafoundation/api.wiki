@@ -1,8 +1,4 @@
----
-title: Installation Using ansible
-description: "This is a  guide for users and new contributors to install Local Cluster using ansible."
-weight: 30
----
+
 This document describes how to install SODA projects local cluster, including Hotpot (API, Controller, Dock), Gelato, Telemetry, Orchestration, and Dashboard components.
 
 `Hereafter, Hotpot refers to API, Controller and Dock projects`
