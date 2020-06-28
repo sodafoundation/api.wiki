@@ -1,7 +1,7 @@
 Welcome to the SODA wiki! Here are some highlight pages below:
 
 ## Community Contribution
-- [SODA Release] (https://github.com/sodafoundation/releases)
+- [SODA Release](https://github.com/sodafoundation/releases)
 - [SODA Controller Project Roadmap](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Roadmap)
 - [SODA Controller Project Contribution Tutorial](https://github.com/opensds/opensds/wiki/OpenSDS-Controller-Project-Contribution-Tutorial)
 - [Contributing to OpenSDS Storage Driver](https://github.com/opensds/opensds/wiki/Develop-new-storage-driver-for-OpenSDS)
