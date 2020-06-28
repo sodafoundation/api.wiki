@@ -1,4 +1,4 @@
-### My OpenSDS installation with Ansible fails when I try to install Telemetry with Grafana.  
+### My SODA installation with Ansible fails when I try to install Telemetry with Grafana.  
 
 ***
 This is a known issue with v0.6.0 Capri Release. Enabling telemetry tools will install Grafana. The package repository for Grafana has been moved and this causes the installation to fail.  
