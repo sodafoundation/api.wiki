@@ -1,4 +1,4 @@
-Here is a tutorial guiding users and new contributors to get familiar with [SODA Projects](https://github.com/sodafoundation/<projects>) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically. See details in [OpenSDS Local Cluster Installation through ansible](https://github.com/sodafoundation/api/wiki/SODA-Projects-Cluster-Installation-through-Ansible).
+Here is a tutorial guiding users and new contributors to get familiar with [SODA Projects](https://github.com/sodafoundation/<projects>) by installing a simple local cluster and managing lvm device. You can also use the ansible script to install automatically. See details in [SODA Local Cluster Installation through ansible](hhttps://github.com/sodafoundation/documentation/blob/master/content/soda-gettingstarted/installation-using-ansible.md).
 
 ## Prepare
 Before you start, please make sure you have all the following:
@@ -47,7 +47,7 @@ cd $GOPATH/src/github.com/sodafoundation/installer && devsds/install.sh
 ```
 If everything goes well, you will get some connection messages at the console output:
 ```shell
-Execute commands blow to set up ENVs which are needed by SODA CLI:
+Execute commands below to set up ENVs which are needed by SODA CLI as well as Dashboard:
 ------------------------------------------------------------------
 export OPENSDS_AUTH_STRATEGY=keystone
 export OPENSDS_ENDPOINT=http://{your_real_host_ip}:50040
