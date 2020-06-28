@@ -23,8 +23,7 @@ If you want to deploy and test opensds integrated with Kubernetes scenario, plea
 ## Release Planning
 - [How to Run a Release?](https://github.com/opensds/opensds/wiki/How-to-Run-a-Release%3F-(only-for-core-contributors))
  (only for core contributors)
-- Release Work Tracking
-  https://github.com/orgs/sodafoundation/projects
+- Release Work Tracking(https://github.com/orgs/sodafoundation/projects)
 
 ## Troubleshooting
 - [Frequently asked questions and common issues](https://github.com/sodafoundation/api/wiki/Troubleshooting)
